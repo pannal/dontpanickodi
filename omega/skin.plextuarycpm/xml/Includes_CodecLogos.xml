@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+    <expression name="show_dv_source_logo">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + !String.Contains(Player.Process(amlogic.vs10.mode),SDR) + !String.Contains(Player.Process(amlogic.vs10.mode),HDR10)</expression>
     <include name="CodecLogosLeftOSD">
         <control type="group">
             <include>Animation_FadeIn</include>
@@ -53,7 +54,7 @@
                 </control>
             </control>
             <control type="group">
-                <visible>Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + !String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
+                <visible>$EXP[show_dv_source_logo] + !String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
                 <top>50</top>
                 <left>30</left>
                 <control type="image">
@@ -64,7 +65,7 @@
                 </control>
             </control>
             <control type="group">
-                <visible>Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
+                <visible>$EXP[show_dv_source_logo] + String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
                 <top>50</top>
                 <left>30</left>
                 <control type="image">
@@ -350,7 +351,7 @@
                 </control>
             </control>
             <control type="group">
-                <visible>Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + !String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
+                <visible>$EXP[show_dv_source_logo] + !String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
                 <top>50</top>
                 <left>30</left>
                 <control type="image">
@@ -361,7 +362,7 @@
                 </control>
             </control>
             <control type="group">
-                <visible>Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
+                <visible>$EXP[show_dv_source_logo] + String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
                 <top>50</top>
                 <left>30</left>
                 <control type="image">
@@ -647,7 +648,7 @@
                 </control>
             </control>
             <control type="group">
-                <visible>Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + !String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
+                <visible>$EXP[show_dv_source_logo] + !String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
                 <top>50</top>
                 <left>30</left>
                 <control type="image">
@@ -658,7 +659,7 @@
                 </control>
             </control>
             <control type="group">
-                <visible>Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
+                <visible>$EXP[show_dv_source_logo] + String.IsEqual(Player.Process(video.dovi.el.type),full)</visible>
                 <top>50</top>
                 <left>30</left>
                 <control type="image">

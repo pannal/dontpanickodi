@@ -670,6 +670,10 @@
 		<value condition="String.IsEqual(Skin.String(background_overlay),0)">$LOCALIZE[231]</value>
 		<value>$INFO[Skin.String(background_overlay),$LOCALIZE[467] ]</value>
 	</variable>
+	<variable name="BackgroundPatternVar">
+		<value condition="String.IsEqual(Skin.String(background_overlay),0)">colors/black.png</value>
+		<value>$INFO[Skin.String(background_overlay),special://skin/extras/backgrounds/pattern,.jpg]</value>
+	</variable>
 	<variable name="MasterModeLabel">
 		<value condition="!System.IsMaster">$LOCALIZE[20045]</value>
 		<value>$LOCALIZE[20046]</value>

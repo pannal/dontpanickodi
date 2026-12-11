@@ -1,3 +1,9 @@
+[B]4.0.0-pm4k1.15cpm.a14.30[/B]
+* Home now uses a compact icon bar. Press Right on Settings for Power and Search. To restore the wide menu, enable Classic main menu under Skin settings > Main menu items.
+* Most Home rows now show up to 25 items. On supported Kodi builds, refreshed rows return to the first item unless you are browsing that row.
+* Shorten window and dialog transitions, preload more posters and reduce background drawing while browsing.
+* Sharpen codec logos on 4K displays and prevent DV and VS10 conversion badges from overlapping at startup, in the OSD and in Player Process Info.
+
 [B]4.0.0-pm4k1.15cpm.a14.29[/B]
 * PlayerProcessInfo: adopt p3i.estuary 8.8.23's expanded layout, separate decoder/deinterlacing and VS10/VP rows, and active-border offsets on supported builds.
 * PlayerProcessInfo: show the active Dolby Vision module, stream layout, auto-letterbox state, and player-led target luminance; keep DV/HDR details available during VS10 SDR conversion.

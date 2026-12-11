@@ -1039,3 +1039,8 @@ msgstr "L5 Aktive Offsets"
 msgctxt "#31319"
 msgid "VS10 & VP"
 msgstr "VS10 & VP"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31679"
+msgid "Classic main menu"
+msgstr "Klassisches Hauptmenü"

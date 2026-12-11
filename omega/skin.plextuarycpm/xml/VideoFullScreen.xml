@@ -119,14 +119,14 @@
             <include content="DV_Bypass_Flag">
                 <param name="groupId">60</param>
                 <param name="imageId">61</param>
-                <param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + !String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
+                <param name="visible">$EXP[show_dv_source_logo] + !String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
                 <param name="texture">dolby_vision.png</param>
             </include>
 			
             <include content="DV_Bypass_Flag">
                 <param name="groupId">62</param>
                 <param name="imageId">63</param>
-                <param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
+                <param name="visible">$EXP[show_dv_source_logo] + String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
                 <param name="texture">dolby_vision_fel.png</param>
             </include>
 			
@@ -322,14 +322,14 @@
             <include content="DV_Bypass_Flag">
                 <param name="groupId">60</param>
                 <param name="imageId">61</param>
-                <param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + !String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
+                <param name="visible">$EXP[show_dv_source_logo] + !String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
                 <param name="texture">dolby_vision.png</param>
             </include>
 			
             <include content="DV_Bypass_Flag">
                 <param name="groupId">62</param>
                 <param name="imageId">63</param>
-                <param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
+                <param name="visible">$EXP[show_dv_source_logo] + String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
                 <param name="texture">dolby_vision_fel.png</param>
             </include>
 			
@@ -525,14 +525,14 @@
             <include content="DV_Bypass_Flag">
                 <param name="groupId">60</param>
                 <param name="imageId">61</param>
-                <param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + !String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
+                <param name="visible">$EXP[show_dv_source_logo] + !String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
                 <param name="texture">dolby_vision.png</param>
             </include>
 			
             <include content="DV_Bypass_Flag">
                 <param name="groupId">62</param>
                 <param name="imageId">63</param>
-                <param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
+                <param name="visible">$EXP[show_dv_source_logo] + String.IsEqual(Player.Process(video.dovi.el.type),full)</param>
                 <param name="texture">dolby_vision_fel.png</param>
             </include>
 			

@@ -72,7 +72,7 @@
 						</include>
 					</control>
 				</focusedlayout>
-				<content sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" target="$PARAM[widget_target]" limit="15" browse="$PARAM[browse_mode]">$PARAM[content_path]</content>
+				<content sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" target="$PARAM[widget_target]" limit="25" browse="$PARAM[browse_mode]">$PARAM[content_path]</content>
 			</control>
 		</definition>
 	</include>
@@ -154,7 +154,7 @@
 		<param name="sortby"></param>
 		<param name="visible">True</param>
 		<param name="sortorder">ascending</param>
-		<param name="widget_limit">15</param>
+		<param name="widget_limit">25</param>
 		<param name="browse_mode">auto</param>
 		<definition>
 			<include content="CategoryLabel">
@@ -215,7 +215,7 @@
 		<param name="sortby"></param>
 		<param name="visible">True</param>
 		<param name="sortorder">ascending</param>
-		<param name="widget_limit">15</param>
+		<param name="widget_limit">25</param>
 		<param name="fallback_icon">DefaultAudio.png</param>
 		<param name="onclick_condition">false</param>
 		<param name="browse_mode">auto</param>
@@ -275,7 +275,7 @@
 		</definition>
 	</include>
 	<include name="WidgetListCategories">
-		<param name="item_limit">20</param>
+		<param name="item_limit">25</param>
 		<param name="icon">$INFO[ListItem.Icon]</param>
 		<param name="icon_height">120</param>
 		<param name="additional_movie_items">false</param>
@@ -1025,6 +1025,7 @@
 		<onfocus>Control.Move($PARAM[list_id],$INFO[Window(home).Property(listposition)])</onfocus>
 		<onback>SetFocus($PARAM[list_id],0,absolute)</onback>
 		<preloaditems>2</preloaditems>
+		<resetonrefresh>true</resetonrefresh>
 	</include>
 	<include name="BusyListSpinner">
 		<param name="posy">160</param>
@@ -1072,6 +1073,440 @@
 				<animation effect="fade" start="0" end="100" time="200" delay="300">Visible</animation>
 				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
 				<animation effect="slide" end="6,0" time="300" tween="sine" easing="inout" condition="!Control.HasFocus($PARAM[scrollbar_id])">conditional</animation>
+			</control>
+		</control>
+	</include>
+	<include name="HomeRowsLeft_IconBar">
+		<left>120</left>
+	</include>
+	<include name="HomeRowsLeft_Classic">
+		<left>462</left>
+	</include>
+	<include name="HomeMenu_IconBar">
+		<control type="group">
+			<depth>DepthContentPanel</depth>
+			<include>OpenClose_Left</include>
+			<control type="group">
+				<top>110</top>
+				<control type="image">
+					<left>100</left>
+					<top>-20</top>
+					<width>280</width>
+					<height>160</height>
+					<texture colordiffuse="FF0E0F10">colors/white.png</texture>
+					<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
+					<bordersize>20</bordersize>
+					<visible>Control.HasFocus(802) | ControlGroup(710).HasFocus</visible>
+					<animation type="Visible">
+						<effect type="zoom" start="0,100" end="100,100" center="120,0" time="250" tween="cubic" easing="out" />
+						<effect type="fade" start="0" end="100" time="250" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="zoom" start="100,100" end="0,100" center="120,0" time="200" tween="cubic" easing="in" />
+						<effect type="fade" start="100" end="0" time="200" />
+					</animation>
+				</control>
+				<control type="grouplist" id="710">
+					<visible>Control.HasFocus(802) | ControlGroup(710).HasFocus</visible>
+					<animation type="Visible">
+						<effect type="slide" start="-240,0" end="0,0" time="250" tween="cubic" easing="out" />
+						<effect type="fade" start="0" end="100" time="250" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="slide" start="0,0" end="-240,0" time="200" tween="cubic" easing="in" />
+						<effect type="fade" start="100" end="0" time="200" />
+					</animation>
+					<orientation>horizontal</orientation>
+					<itemgap>0</itemgap>
+					<left>120</left>
+					<top>0</top>
+					<width>240</width>
+					<height>120</height>
+					<onleft>802</onleft>
+					<onright>2000</onright>
+					<onup>SetFocus(9000,99,absolute)</onup>
+					<ondown condition="Control.IsVisible(803)">803</ondown>
+					<ondown condition="Control.IsVisible(805)">805</ondown>
+					<ondown condition="!Control.IsVisible(803) + !Control.IsVisible(805)">SetFocus(9000,0,absolute)</ondown>
+					<include content="IconButton">
+						<param name="control_id" value="804" />
+						<param name="onclick" value="ActivateWindow(shutdownmenu)" />
+						<param name="icon" value="icons/power.png" />
+						<param name="label" value="$LOCALIZE[33060]" />
+					</include>
+					<include content="IconButton">
+						<param name="control_id" value="801" />
+						<param name="onclick" value="ActivateWindow(1107)" />
+						<param name="icon" value="icons/search.png" />
+						<param name="label" value="$LOCALIZE[137]" />
+					</include>
+				</control>
+			</control>
+			<include content="ContentPanel">
+				<param name="width" value="180" />
+			</include>
+			<control type="fixedlist" id="9000">
+				<left>0</left>
+				<top>231.5</top>
+				<width>120</width>
+				<bottom>-10</bottom>
+				<movement>6</movement>
+				<focusposition>0</focusposition>
+				<animation effect="slide" end="0,110" time="0" condition="Control.IsVisible(803) | Control.IsVisible(805)">Conditional</animation>
+				<onfocus>ClearProperty(listposition,home)</onfocus>
+				<onright>SetFocus($INFO[Container(9000).ListItem.Property(menu_id)])</onright>
+				<onup condition="Control.IsVisible(803)">803</onup>
+				<onup condition="Control.IsVisible(805)">805</onup>
+				<onup condition="!Control.IsVisible(803) + !Control.IsVisible(805)">802</onup>
+				<ondown>802</ondown>
+				<scrolltime tween="cubic" easing="out">500</scrolltime>
+				<focusedlayout height="95">
+					<control type="group">
+						<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>120</width>
+							<height>95</height>
+							<texture colordiffuse="button_focus">lists/focus.png</texture>
+							<animation effect="fade" start="100" end="0" time="0" condition="[!Control.HasFocus(9000) + !ControlGroup(700).HasFocus] | System.HasActiveModalDialog">Conditional</animation>
+						</control>
+						<control type="image">
+							<left>12</left>
+							<top>1</top>
+							<width>95</width>
+							<height>95</height>
+							<texture colordiffuse="button_focus">$INFO[ListItem.Art(thumb)]</texture>
+							<animation effect="fade" start="0" end="100" time="300" reversible="false">Focus</animation>
+						</control>
+					</control>
+					<control type="image">
+						<left>12</left>
+						<top>1</top>
+						<width>95</width>
+						<height>95</height>
+						<texture>$INFO[ListItem.Art(thumb)]</texture>
+					</control>
+				</focusedlayout>
+				<itemlayout height="95">
+					<control type="image">
+						<left>12</left>
+						<top>1</top>
+						<width>95</width>
+						<height>95</height>
+						<texture colordiffuse="44FFFFFF">$INFO[ListItem.Art(thumb)]</texture>
+					</control>
+				</itemlayout>
+				<include>HomeMenuItems</include>
+			</control>
+			<control type="grouplist" id="700">
+				<orientation>vertical</orientation>
+				<itemgap>-10</itemgap>
+				<left>0</left>
+				<width>120</width>
+				<height>240</height>
+				<top>110</top>
+				<onup>SetFocus(9000,99,absolute)</onup>
+				<ondown>SetFocus(9000,0,absolute)</ondown>
+				<onright condition="Control.HasFocus(802)">804</onright>
+				<onright condition="!Control.HasFocus(802)">2000</onright>
+				<include content="IconButton">
+					<param name="control_id" value="802" />
+					<param name="onclick" value="ActivateWindow(settings)" />
+					<param name="icon" value="icons/settings.png" />
+					<param name="label" value="$LOCALIZE[21417]" />
+				</include>
+				<include content="IconButton">
+					<param name="control_id" value="803" />
+					<param name="onclick" value="Fullscreen" />
+					<param name="icon" value="icons/now-playing/fullscreen.png" />
+					<param name="label" value="$LOCALIZE[31000]" />
+					<param name="visible" value="Player.HasMedia + !Player.IsRemote" />
+				</include>
+				<include content="IconButton">
+					<param name="control_id" value="805" />
+					<param name="onclick" value="ActivateWindow(playercontrols)" />
+					<param name="icon" value="icons/now-playing/fullscreen.png" />
+					<param name="label" value="$LOCALIZE[31000]" />
+					<param name="visible" value="Player.HasMedia + Player.IsRemote + !Player.HasAudio" />
+				</include>
+			</control>
+		</control>
+	</include>
+	<include name="HomeMenu_Classic">
+		<control type="group">
+			<depth>DepthContentPanel</depth>
+			<include>OpenClose_Left</include>
+			<include content="ContentPanel">
+				<param name="width" value="522" />
+			</include>
+			<control type="fixedlist" id="9000">
+				<left>0</left>
+				<top>240</top>
+				<width>462</width>
+				<bottom>-10</bottom>
+				<movement>7</movement>
+				<focusposition>0</focusposition>
+				<onfocus>ClearProperty(listposition,home)</onfocus>
+				<onright>SetFocus($INFO[Container(9000).ListItem.Property(menu_id)])</onright>
+				<onup>700</onup>
+				<ondown>700</ondown>
+				<scrolltime tween="cubic" easing="out">500</scrolltime>
+				<focusedlayout height="95">
+					<control type="group">
+						<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>462</width>
+							<height>95</height>
+							<texture colordiffuse="button_focus">lists/focus.png</texture>
+							<animation effect="fade" start="100" end="0" time="0" condition="[!Control.HasFocus(9000) + !ControlGroup(700).HasFocus] | System.HasActiveModalDialog">Conditional</animation>
+						</control>
+						<control type="image">
+							<left>-3</left>
+							<top>1</top>
+							<width>95</width>
+							<height>95</height>
+							<texture colordiffuse="button_focus">$INFO[ListItem.Art(thumb)]</texture>
+							<animation effect="fade" start="0" end="100" time="300" reversible="false">Focus</animation>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>95</width>
+							<height>95</height>
+							<texture colordiffuse="51FFFFFF">colors/black.png</texture>
+							<animation effect="fade" start="100" end="0" time="0" condition="[!Control.HasFocus(9000) + !ControlGroup(700).HasFocus] | System.HasActiveModalDialog">Conditional</animation>
+						</control>
+					</control>
+					<control type="image">
+						<left>-3</left>
+						<top>1</top>
+						<width>95</width>
+						<height>95</height>
+						<texture>$INFO[ListItem.Art(thumb)]</texture>
+					</control>
+					<control type="label">
+						<left>104</left>
+						<top>0</top>
+						<height>95</height>
+						<width>560</width>
+						<aligny>center</aligny>
+						<font>font37</font>
+						<label>$INFO[ListItem.Label]</label>
+						<shadowcolor>text_shadow</shadowcolor>
+					</control>
+				</focusedlayout>
+				<itemlayout height="95">
+					<control type="image">
+						<left>-3</left>
+						<top>1</top>
+						<width>95</width>
+						<height>95</height>
+						<texture colordiffuse="44FFFFFF">$INFO[ListItem.Art(thumb)]</texture>
+					</control>
+					<control type="label">
+						<left>104</left>
+						<top>0</top>
+						<height>95</height>
+						<width>560</width>
+						<aligny>center</aligny>
+						<font>font37</font>
+						<label>$INFO[ListItem.Label]</label>
+						<shadowcolor>text_shadow</shadowcolor>
+					</control>
+				</itemlayout>
+				<include>HomeMenuItems</include>
+			</control>
+			<control type="grouplist" id="700">
+				<orientation>horizontal</orientation>
+				<itemgap>0</itemgap>
+				<left>-8</left>
+				<width>480</width>
+				<height>110</height>
+				<top>100</top>
+				<onup>SetFocus(9000,99,absolute)</onup>
+				<ondown>SetFocus(9000,0,absolute)</ondown>
+				<onright>2000</onright>
+				<align>justify</align>
+				<include content="IconButton">
+					<param name="control_id" value="804" />
+					<param name="onclick" value="ActivateWindow(shutdownmenu)" />
+					<param name="icon" value="icons/power.png" />
+					<param name="label" value="$LOCALIZE[33060]" />
+				</include>
+				<include content="IconButton">
+					<param name="control_id" value="802" />
+					<param name="onclick" value="ActivateWindow(settings)" />
+					<param name="icon" value="icons/settings.png" />
+					<param name="label" value="$LOCALIZE[21417]" />
+				</include>
+				<include content="IconButton">
+					<param name="control_id" value="801" />
+					<param name="onclick" value="ActivateWindow(1107)" />
+					<param name="icon" value="icons/search.png" />
+					<param name="label" value="$LOCALIZE[137]" />
+				</include>
+				<include content="IconButton">
+					<param name="control_id" value="803" />
+					<param name="onclick" value="Fullscreen" />
+					<param name="icon" value="icons/now-playing/fullscreen.png" />
+					<param name="label" value="$LOCALIZE[31000]" />
+					<param name="visible" value="Player.HasMedia + !Player.IsRemote" />
+				</include>
+				<include content="IconButton">
+					<param name="control_id" value="805" />
+					<param name="onclick" value="ActivateWindow(playercontrols)" />
+					<param name="icon" value="icons/now-playing/fullscreen.png" />
+					<param name="label" value="$LOCALIZE[31000]" />
+					<param name="visible" value="Player.HasMedia + Player.IsRemote + !Player.HasAudio" />
+				</include>
+			</control>
+		</control>
+	</include>
+	<include name="HomeMenuItems">
+		<content>
+			<item>
+				<label>$LOCALIZE[342]</label>
+				<onclick condition="Library.HasContent(movies) + Skin.HasSetting(home_no_categories_widget) + !System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://movies/,return)</onclick>
+				<onclick condition="Library.HasContent(movies) + Skin.HasSetting(home_no_categories_widget) + System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+				<onclick condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_categories_widget)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+				<onclick condition="!Library.HasContent(movies)">ActivateWindow(Videos,sources://video/,return)</onclick>
+				<property name="menu_id">$NUMBER[5000]</property>
+				<thumb>icons/sidemenu/movies.png</thumb>
+				<property name="id">movies</property>
+				<visible>!Skin.HasSetting(HomeMenuNoMovieButton)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[20343]</label>
+				<onclick condition="Library.HasContent(tvshows) + Skin.HasSetting(home_no_categories_widget) + !System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://tvshows/,return)</onclick>
+				<onclick condition="Library.HasContent(tvshows) + Skin.HasSetting(home_no_categories_widget) + System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+				<onclick condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_categories_widget)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+				<onclick condition="!Library.HasContent(tvshows)">ActivateWindow(Videos,sources://video/,return)</onclick>
+				<property name="menu_id">$NUMBER[6000]</property>
+				<thumb>icons/sidemenu/tv.png</thumb>
+				<property name="id">tvshows</property>
+				<visible>!Skin.HasSetting(HomeMenuNoTVShowButton)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[2]</label>
+				<onclick>ActivateWindow(Music,root,return)</onclick>
+				<property name="menu_id">$NUMBER[7000]</property>
+				<thumb>icons/sidemenu/music.png</thumb>
+				<property name="id">music</property>
+				<visible>!Skin.HasSetting(HomeMenuNoMusicButton)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[427]</label>
+				<onclick>PlayDisc</onclick>
+				<property name="menu_id">$NUMBER[21000]</property>
+				<thumb>icons/sidemenu/disc.png</thumb>
+				<property name="id">disc</property>
+				<visible>System.HasMediaDVD</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[20389]</label>
+				<property name="menu_id">$NUMBER[16000]</property>
+				<onclick>ActivateWindow(Videos,musicvideos,return)</onclick>
+				<thumb>icons/sidemenu/musicvideos.png</thumb>
+				<property name="id">musicvideos</property>
+				<visible>!Skin.HasSetting(HomeMenuNoMusicVideoButton)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[19020]</label>
+				<property name="menu_id">$NUMBER[12000]</property>
+				<onclick>ActivateWindow(TVChannels)</onclick>
+				<thumb>icons/sidemenu/livetv.png</thumb>
+				<property name="id">livetv</property>
+				<visible>!Skin.HasSetting(HomeMenuNoTVButton)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[19021]</label>
+				<property name="menu_id">$NUMBER[13000]</property>
+				<onclick>ActivateWindow(RadioChannels)</onclick>
+				<thumb>icons/sidemenu/radio.png</thumb>
+				<property name="id">radio</property>
+				<visible>!Skin.HasSetting(HomeMenuNoRadioButton)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[15016]</label>
+				<property name="menu_id">$NUMBER[17000]</property>
+				<onclick>ActivateWindow(Games)</onclick>
+				<thumb>icons/sidemenu/games.png</thumb>
+				<property name="id">games</property>
+				<visible>System.GetBool(gamesgeneral.enable) + !Skin.HasSetting(HomeMenuNoGamesButton)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[24001]</label>
+				<property name="menu_id">$NUMBER[8000]</property>
+				<onclick>ActivateWindow(1100)</onclick>
+				<thumb>icons/sidemenu/addons.png</thumb>
+				<property name="id">addons</property>
+				<visible>!Skin.HasSetting(HomeMenuNoProgramsButton)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[1]</label>
+				<onclick>ActivateWindow(Pictures)</onclick>
+				<property name="menu_id">$NUMBER[4000]</property>
+				<thumb>icons/sidemenu/pictures.png</thumb>
+				<property name="id">pictures</property>
+				<visible>!Skin.HasSetting(HomeMenuNoPicturesButton)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[3]</label>
+				<onclick>ActivateWindow(Videos,root)</onclick>
+				<property name="menu_id">$NUMBER[11000]</property>
+				<thumb>icons/sidemenu/videos.png</thumb>
+				<property name="id">video</property>
+				<visible>!Skin.HasSetting(HomeMenuNoVideosButton)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[10134]</label>
+				<onclick>ActivateWindow(favouritesbrowser)</onclick>
+				<property name="menu_id">$NUMBER[14000]</property>
+				<thumb>icons/sidemenu/favourites.png</thumb>
+				<property name="id">favorites</property>
+				<visible>!Skin.HasSetting(HomeMenuNoFavButton)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[8]</label>
+				<onclick condition="!String.IsEmpty(Weather.Plugin)">ActivateWindow(Weather)</onclick>
+				<onclick condition="String.IsEmpty(Weather.Plugin)">ReplaceWindow(servicesettings,weather)</onclick>
+				<property name="menu_id">$NUMBER[15000]</property>
+				<thumb>icons/sidemenu/weather.png</thumb>
+				<property name="id">weather</property>
+				<visible>!Skin.HasSetting(HomeMenuNoWeatherButton)</visible>
+			</item>
+		</content>
+	</include>
+	<include name="HomeLogo_IconBar">
+		<control type="image">
+			<depth>DepthContentPanel</depth>
+			<include>OpenClose_Left</include>
+			<left>33.5</left>
+			<top>33.5</top>
+			<width>53</width>
+			<height>53</height>
+			<aspectratio>keep</aspectratio>
+			<texture fallback="special://skin/resources/icon.png">special://xbmc/media/vendor_icon.png</texture>
+		</control>
+	</include>
+	<include name="HomeLogo_Classic">
+		<control type="group">
+			<depth>DepthBars</depth>
+			<animation effect="slide" end="0,-90" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
+			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<top>22</top>
+			<left>95</left>
+			<control type="image">
+				<left>4</left>
+				<top>0</top>
+				<aspectratio>keep</aspectratio>
+				<width>192</width>
+				<height>56</height>
+				<texture>special://xbmc/media/vendor_logo.png</texture>
 			</control>
 		</control>
 	</include>

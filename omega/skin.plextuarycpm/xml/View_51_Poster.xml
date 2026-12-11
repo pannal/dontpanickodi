@@ -19,7 +19,7 @@
 				<width>100%</width>
 				<height>415</height>
 				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+				<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
 				<animation effect="fade" time="200">VisibleChange</animation>
 				<texture colordiffuse="E6FFFFFF">dialogs/dialog-bg-nobo.png</texture>
 				<visible>Control.IsVisible(51)</visible>
@@ -44,7 +44,7 @@
 					<onright>51</onright>
 					<hitrect x="100" y="0" w="800" h="400" />
 					<visible>Container.Content(movies) | Container.Content(seasons) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(games)</visible>
-					<preloaditems>1</preloaditems>
+					<preloaditems>2</preloaditems>
 					<viewtype label="20021">icon</viewtype>
 					<itemlayout width="317">
 						<control type="group">
@@ -132,7 +132,7 @@
 				<top>4</top>
 				<width>476</width>
 				<height>716</height>
-				<fadetime>200</fadetime>
+				<fadetime>300</fadetime>
 				<aspectratio>scale</aspectratio>
 				<texture fallback="DefaultMovies.png" background="true">$VAR[PosterThumbVar]</texture>
 			</control>
@@ -204,7 +204,7 @@
 				<height>721</height>
 				<visible>Control.HasFocus(51)</visible>
 				<animation effect="fade" time="100">VisibleChange</animation>
-				<texture border="8" colordiffuse="button_focus">buttons/thumbnail_focused.png</texture>
+				<texture border="8" infill="false" colordiffuse="button_focus">buttons/thumbnail_focused.png</texture>
 			</control>
 			<control type="group">
 				<left>216</left>

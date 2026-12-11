@@ -18,7 +18,7 @@
 				<top>-260</top>
 				<right>30</right>
 				<height>460</height>
-				<texture border="40">dialogs/dialog-bg-nobo.png</texture>
+				<texture>dialogs/dialog-bg-nobo.png</texture>
 			</control>
 			<!-- PVR Left -->
 			<control type="grouplist">

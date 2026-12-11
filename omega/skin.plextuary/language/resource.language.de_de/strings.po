@@ -813,3 +813,8 @@ msgstr "Hintergrund beim Pausieren anzeigen"
 msgctxt "#31313"
 msgid "Show Restart Kodi option in exit menu"
 msgstr "Option „Kodi neu starten“ im Beenden-Menü anzeigen"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31679"
+msgid "Classic main menu"
+msgstr "Klassisches Hauptmenü"

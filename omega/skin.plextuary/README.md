@@ -3,9 +3,11 @@
 _An Estuary fork with PM4K optimizations_
 
 ## Notes
-The biggest impact this 99.9%-like-Estuary skin has is that it doesn't show the massive black backdrop-shadow when PM4K's player is paused. Also it enables the UI to hide faster.
+Plextuary hides the backdrop shadow when you pause playback in PM4K and lets the player interface fade out faster.
 
-There are some feature additions as well, though, and we have specific builds for CoreELEC and CoreELEC CPM, with more detailed PlayerProcessInfo implementations.
+Home uses a compact icon bar by default. Focus Settings and press Right to reach Power and Search. To restore the wide menu with text labels, enable **Skin settings → Main menu items → Classic main menu**.
+
+The CoreELEC and CoreELEC CPM builds also show more detail in Player Process Info.
 
 ### Custom Exit Menu
 #### Kodi 20 and above

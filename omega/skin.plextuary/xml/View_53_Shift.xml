@@ -9,7 +9,7 @@
 			<control type="group">
 				<visible>Control.IsVisible(53)</visible>
 				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+				<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
 				<animation effect="fade" time="200">VisibleChange</animation>
 				<control type="image">
 					<left>0</left>
@@ -59,7 +59,7 @@
 					<onup>9000</onup>
 					<ondown>5199</ondown>
 					<onright>53</onright>
-					<preloaditems>1</preloaditems>
+					<preloaditems>2</preloaditems>
 					<viewtype label="31100">icon</viewtype>
 					<itemlayout width="370">
 						<include content="ShiftImageBox" />

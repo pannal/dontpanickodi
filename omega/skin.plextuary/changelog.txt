@@ -1,3 +1,8 @@
+[B]4.0.0-pm4k1.14[/B]
+* Home now uses a compact icon bar. Press Right on Settings for Power and Search. To restore the wide menu, enable Classic main menu under Skin settings > Main menu items.
+* Most Home rows now show up to 25 items. On supported Kodi builds, refreshed rows return to the first item unless you are browsing that row.
+* Shorten window and dialog transitions, preload more posters and reduce background drawing while browsing.
+
 [B]4.0.0-pm4k1.13[/B]
 * Move custom font and settings strings into Kodi's skin string-ID range for CE22 compatibility.
 * Align custom string IDs with Plextuary CE Custom Builds and add the missing German labels.
