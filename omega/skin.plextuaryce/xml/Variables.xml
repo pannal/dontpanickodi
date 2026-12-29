@@ -810,6 +810,7 @@
 		<value condition="Integer.IsEqual(VideoPlayer.AudioChannels,3)">2.1</value>
 		<value condition="Integer.IsEqual(VideoPlayer.AudioChannels,4)">4.0</value>
 		<value condition="Integer.IsEqual(VideoPlayer.AudioChannels,5)">5.0</value>
+		<value condition="$EXP[video_audio_6_0]">6.0</value>
 		<value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6)">5.1</value>
 		<value condition="Integer.IsEqual(VideoPlayer.AudioChannels,7)">6.1</value>
 		<value condition="Integer.IsEqual(VideoPlayer.AudioChannels,8)">7.1</value>

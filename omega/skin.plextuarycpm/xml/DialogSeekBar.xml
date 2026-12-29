@@ -83,8 +83,24 @@
 					</include>
 					<include content="MediaFlag">
 						<param name="texture" value="$INFO[VideoPlayer.AudioChannels,flags/audiochannel/,.png]" />
-						<param name="visible" value="!String.IsEmpty(VideoPlayer.AudioChannels)" />
+						<param name="visible" value="!String.IsEmpty(VideoPlayer.AudioChannels) + !$EXP[video_audio_6_0]" />
 					</include>
+					<control type="group">
+						<width>115</width>
+						<height>60</height>
+						<visible>$EXP[video_audio_6_0]</visible>
+						<control type="label">
+							<width>115</width>
+							<height>60</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>font_flag</font>
+							<label>6.0</label>
+						</control>
+						<include content="MediaFlag">
+							<param name="texture" value="flags/flag.png" />
+						</include>
+					</control>
 				</control>
 				<control type="grouplist">
 					<right>20</right>

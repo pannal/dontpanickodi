@@ -1,3 +1,6 @@
+[B]4.0.0-pm4k1.15[/B]
+* The seek bar and Player Process Info now show 6.0 for six-channel tracks without a subwoofer channel when Kodi reports the speaker layout. This includes DTS-HD 6.0.
+
 [B]4.0.0-pm4k1.14[/B]
 * Home now uses a compact icon bar. Press Right on Settings for Power and Search. To restore the wide menu, enable Classic main menu under Skin settings > Main menu items.
 * Most Home rows now show up to 25 items. On supported Kodi builds, refreshed rows return to the first item unless you are browsing that row.
