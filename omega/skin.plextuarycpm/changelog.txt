@@ -1,3 +1,7 @@
+[B]4.0.0-pm4k1.15cpm.a14.32[/B]
+* The seek bar and Player Process Info now use Kodi’s new audio layout label to distinguish 6.0 from 5.1.
+* Player Process Info now shows the speaker positions reported by Kodi, including during passthrough.
+
 [B]4.0.0-pm4k1.15cpm.a14.31[/B]
 * The seek bar and Player Process Info now show 6.0 for six-channel tracks without a subwoofer channel when Kodi reports the speaker layout. This includes DTS-HD 6.0.
 

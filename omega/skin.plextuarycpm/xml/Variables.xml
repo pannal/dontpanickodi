@@ -940,15 +940,12 @@
     </variable>
 
     <variable name="AudioChannelsInputVar">
+        <value condition="String.Contains(Player.Process(AudioChannels),FL)">$INFO[Player.Process(AudioChannels)]</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,1)">Mono</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,2)">FL, FR</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,3)">FL, FR, LFE</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,4)">FL, FR, BL, BR</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,5)">FL, FR, LFE, BL, BR</value>
-        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6) + String.IsEqual(VideoPlayer.AudioChannelLayout,6.0)">FL, FR, FC, BC, SL, SR</value>
-        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6) + String.IsEqual(VideoPlayer.AudioChannelLayout,hexagonal)">FL, FR, FC, BL, BR, BC</value>
-        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6) + String.IsEqual(VideoPlayer.AudioChannelLayout,6.0(front))">FL, FR, FLC, FRC, SL, SR</value>
-        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6) + String.IsEqual(VideoPlayer.AudioChannelLayout,5.1)">FL, FR, FC, LFE, BL, BR</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6)">FL, FR, FC, LFE, SL, SR</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,7)">FL, FR, FC, LFE, BC, SL, SR</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,8)">FL, FR, FC, LFE, BL, BR, SL, SR</value>
@@ -1011,15 +1008,12 @@
 	<variable name="AudioLayoutVar">
 		<value condition="!String.IsEmpty(Player.Process(omniphony.input))">$INFO[Player.Process(omniphony.input)]$INFO[Player.Process(omniphony.render), [COLOR dimgrey](,)[/COLOR]]</value>
         <value condition="player.passthrough + !String.IsEmpty(Player.Process(audio.object.layout))">$INFO[Player.Process(audio.object.layout)]</value>
+        <value condition="String.Contains(Player.Process(AudioChannels),FL)">$INFO[Player.Process(AudioChannels)]</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,1)">Mono</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,2)">FL, FR</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,3)">FL, FR, LFE</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,4)">FL, FR, BL, BR</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,5)">FL, FR, FC, SL, SR</value>
-        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6) + String.IsEqual(VideoPlayer.AudioChannelLayout,6.0)">FL, FR, FC, BC, SL, SR</value>
-        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6) + String.IsEqual(VideoPlayer.AudioChannelLayout,hexagonal)">FL, FR, FC, BL, BR, BC</value>
-        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6) + String.IsEqual(VideoPlayer.AudioChannelLayout,6.0(front))">FL, FR, FLC, FRC, SL, SR</value>
-        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6) + String.IsEqual(VideoPlayer.AudioChannelLayout,5.1)">FL, FR, FC, LFE, BL, BR</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6)">FL, FR, FC, LFE, SL, SR</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,7)">FL, FR, FC, LFE, BC, SL, SR</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,8)">FL, FR, FC, LFE, BL, BR, SL, SR</value>
